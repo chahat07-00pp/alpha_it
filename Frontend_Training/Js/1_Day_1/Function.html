@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Events & Functions Demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+
+        .box {
+            background: white;
+            padding: 15px;
+            margin: 15px auto;
+            max-width: 700px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px #aaa;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 8px;
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        h2 {
+            color: #1976d2;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1 style="text-align:center;">JavaScript Functions & Events Examples</h1>
+
+<!-- 1. Function with Parameter -->
+<div class="box">
+    <h2>1️⃣ Function with Parameter</h2>
+    <button onclick="greet('Chahat')">Click Me</button>
+    <p id="p1"></p>
+</div>
+
+<!-- 2. Function with Return -->
+<div class="box">
+    <h2>2️⃣ Function with Return</h2>
+    <button onclick="showSum()">Get Sum</button>
+    <p id="p2"></p>
+</div>
+
+<!-- 3. Function Expression -->
+<div class="box">
+    <h2>3️⃣ Function Expression</h2>
+    <button onclick="exprFunc()">Click</button>
+    <p id="p3"></p>
+</div>
+
+<!-- 4. Arrow Function -->
+<div class="box">
+    <h2>4️⃣ Arrow Function</h2>
+    <button onclick="arrowFunc()">Click</button>
+    <p id="p4"></p>
+</div>
+
+<!-- 5. Mouse Events -->
+<div class="box">
+    <h2>5️⃣ Mouse Events</h2>
+    <button onmouseover="mouseOver()" onmouseout="mouseOut()">Hover Me</button>
+    <p id="p5"></p>
+</div>
+
+<!-- 6. Keyboard Events -->
+<div class="box">
+    <h2>6️⃣ Keyboard Events</h2>
+    <input type="text" onkeyup="keyEvent(this.value)" placeholder="Type something">
+    <p id="p6"></p>
+</div>
+
+<!-- 7. Load Event -->
+<div class="box">
+    <h2>7️⃣ Load Event</h2>
+    <p>Page load message shown in alert</p>
+</div>
+
+<!-- 8. Timing Events -->
+<div class="box">
+    <h2>8️⃣ Timing Events</h2>
+    <button onclick="showTimeout()">setTimeout</button>
+    <button onclick="startInterval()">setInterval</button>
+    <button onclick="stopInterval()">Stop Interval</button>
+    <p id="p8"></p>
+</div>
+
+<!-- 9. addEventListener -->
+<div class="box">
+    <h2>9️⃣ addEventListener</h2>
+    <button id="eventBtn">Click using Event Listener</button>
+    <p id="p9"></p>
+</div>
+
+<script>
+/* 7️⃣ Load Event */
+window.onload = function () {
+    alert("Page loaded successfully!");
+};
+
+/* 1️⃣ Function with parameter */
+function greet(name) {
+    document.getElementById("p1").innerText = "Hello " + name;
+}
+
+/* 2️⃣ Function with return */
+function add(a, b) {
+    return a / b;
+}
+function showSum() {
+    document.getElementById("p2").innerText = "Sum = " + add(1, 26);
+}
+
+/* 3️⃣ Function Expression */
+const exprFunc = function () {
+    document.getElementById("p3").innerText = "Function Expression Not called";
+};
+
+/* 4️⃣ Arrow Function */
+const arrowFunc = () => {
+    document.getElementById("p4").innerText = "Arrow Function executed";
+};
+
+/* 5️⃣ Mouse Events */
+function mouseOver() {
+    document.getElementById("p5").innerText = "Mouse Over";
+}
+function mouseOut() {
+    document.getElementById("p5").innerText = "Mouse Out";
+}
+
+/* 6️⃣ Keyboard Events */
+function keyEvent(value) {
+    document.getElementById("p6").innerText = "You typed: " + value;
+}
+
+/* 8️⃣ Timing Events */
+let interval;
+function showTimeout() {
+    setTimeout(() => {
+        document.getElementById("p8").innerText = "setTimeout executed!";
+    }, 2000);
+}
+
+function startInterval() {
+    interval = setInterval(() => {
+        document.getElementById("p8").innerText = "setInterval running...";
+    }, 1000);
+}
+
+function stopInterval() {
+    clearInterval(interval);
+    document.getElementById("p8").innerText = "Interval stopped";
+}
+
+/* 9️⃣ addEventListener */
+document.getElementById("eventBtn").addEventListener("click", function () {
+    document.getElementById("p9").innerText = "Clicked using addEventListener";
+});
+</script>
+
+</body>
+</html>

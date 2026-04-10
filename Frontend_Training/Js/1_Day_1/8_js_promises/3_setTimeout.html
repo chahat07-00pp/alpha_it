@@ -1,0 +1,31 @@
+<!-- Example 2: Asynchronous setTimeout (Wait Before Running) -->
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Asynchronous Example 2: setTimeout</h2>
+<p id="demo"></p>
+
+<script>
+function myFunction() {
+  document.getElementById("demo").innerHTML = 
+  "Ye jo puchte ho tum haal mera, agar bata du tumhe apne dil ka dard";
+}
+
+// Run myFunction after 3 seconds
+setTimeout(myFunction, 3000);
+</script>
+
+</body>
+</html>
+
+<!-- 
+What happens:
+
+You start a 3 sec timer.
+
+JavaScript keeps doing other things.
+
+After 3 sec → myFunction is called automatically.
+-->

@@ -1,0 +1,23 @@
+{
+  "name": "full-stack-training",
+  "version": "1.0.0",
+  "description": "��#\u0000 \u0000f\u0000u\u0000l\u0000l\u0000-\u0000s\u0000t\u0000a\u0000c\u0000k\u0000_\u0000t\u0000r\u0000a\u0000i\u0000n\u0000i\u0000n\u0000g\u0000\r\u0000 \u0000#\u0000 \u0000f\u0000u\u0000l\u0000l\u0000-\u0000s\u0000t\u0000a\u0000c\u0000k\u0000_\u0000t\u0000r\u0000a\u0000i\u0000n\u0000i\u0000n\u0000g\u0000\r\u0000 \u0000",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "module",
+    "url": "git+https://github.com/chahat07-00pp/full-stack_training.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/chahat07-00pp/full-stack_training/issues"
+  },
+  "homepage": "https://github.com/chahat07-00pp/full-stack_training#readme",
+  "dependencies": {
+    "chalk": "^5.6.2"
+  }
+}

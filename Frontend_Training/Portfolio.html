@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <style>
+  nav {
+      background-color: #333;
+      padding: 10px 0;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    nav ul li {
+      margin: 0 20px;
+    }
+nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .div1 {
+        background-color: blanchedalmond;
+        text-align: center;
+        height: 280px;
+    }
+    .div1 img{
+         width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid white;
+      margin-bottom: 15px;
+    }
+    
+    
+    .about{
+        text-align: center;
+    }
+    .about p{
+        font-size: 20px;
+    }
+    .skill h1{
+        text-align: center;
+    }
+    .skills{
+       display: grid;
+      grid-template-columns: repeat( auto-fit,minmax(200px, 1fr) );
+      gap: 20px;
+    }
+    .skill-box {
+      background-color: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .project-card h3 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .project-card a {
+      text-decoration: none;
+      color: #667eea;
+      font-weight: bold;
+    }
+    section h2{
+      text-align: center;
+      font-size: 30px;
+    }
+    .contact-form {
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .contact-form label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .contact-form button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: blanchedalmond ;
+      color: rgb(10, 0, 0);
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .contact-form button:hover {
+      background-color: blanchedalmond ;
+    }
+      footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 40px;
+    }
+
+    
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 28px;
+      }
+
+      section h2 {
+        font-size: 26px;
+      }
+    }
+
+
+    
+    
+
+    
+    </style>
+
+</head>
+<body>
+    
+    <nav>
+      <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>  
+    </nav>
+    <div class="div1">
+        <img src="https://m.media-amazon.com/images/I/41Brp3Gs6sL._AC_UF1000,1000_QL80_.jpg" alt="Profile pic">
+        <h1>Chahat Bhatia</h1>
+        <p>Web Developer | Student </p>
+    </div>
+    
+        <section class="about">
+          <h1>About me</h1>
+          <p>I am a passionate web developer learning and building projects using HTML, CSS.<br>
+      I love creating clean, responsive, and user-friendly websites.</p>
+        </section>
+
+        
+    
+    <section class="skill">
+        <h1>Skills</h1>
+      <div class="skills">
+      <div class="skill-box">HTML</div>
+      <div class="skill-box">CSS</div>
+      <div class="skill-box">JavaScript</div>
+      <div class="skill-box">Bootstrap</div>
+
+    </div>
+
+    </section>
+    <section id="projects">
+    <h2>Projects</h2>
+    </section>
+    <div class="projects">
+      <div class="project-card">
+        <h3>Portfolio Website</h3>
+        <p>A personal portfolio website using HTML and CSS.</p>
+        <a href="#">View Project</a>
+      </div>
+
+      <div class="project-card">
+        <h3>Event planner website</h3>
+        <p>A website of event planner .</p>
+        <a href="https://eventease-bf92e.web.app/">View Project</a>
+      </div>
+
+      <div class="project-card">
+        <h3>Student Management System</h3>
+        <p>Basic student management UI using HTML & CSS.</p>
+        <a href="#">View Project</a>
+      </div>
+    </div>
+  
+     <section id="contact">
+    <h2>Contact Me</h2>
+    <form class="contact-form">
+      <label>Name</label>
+      <input type="text" placeholder="Enter your name" required>
+
+      <label>Email</label>
+      <input type="email" placeholder="Enter your email" required>
+
+      <label>Message</label>
+      <textarea rows="4" placeholder="Your message"></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+   <footer>
+    <p>© 2026 My Portfolio | All Rights Reserved</p>
+  </footer>
+    
+</body>
+</html>

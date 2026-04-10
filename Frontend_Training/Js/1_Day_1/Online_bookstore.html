@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Bookstore Array Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        h2 {
+            color: #2c3e50;
+        }
+        p {
+            background: #f4f4f4;
+            padding: 8px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Online Bookstore Array Management</h1>
+    <div id="output"></div>
+
+    <script>
+        const output = document.getElementById("output");
+
+        function show(title, books) {
+            output.innerHTML += `<h2>${title}</h2><p>${books}</p>`;
+        }
+
+        // 1. Start with an array of books
+        let books = ['Math', 'Science', 'English'];
+        show("Initial Books", books);
+
+        // 2. Add new books using push() and unshift()
+        books.push('Computer');
+        show("After push('Computer')", books);
+
+        books.unshift('History');
+        show("After unshift('History')", books);
+
+        // 3. Remove books using pop() and shift()
+        books.pop();
+        show("After pop()", books);
+
+        books.shift();
+        show("After shift()", books);
+
+        // 4. Delete a specific book using splice()
+        books.splice(1, 1); // removes 1 element at index 1
+        show("After splice(1, 1)", books);
+
+        // 5. Merge arrays using concat()
+        let newArrivals = ['Physics', 'Chemistry'];
+        let allBooks = books.concat(newArrivals);
+        show("After concat()", allBooks);
+
+        // 6. Copy part of array using copyWithin()
+        allBooks.copyWithin(1, 0, 1);
+        show("After copyWithin(1, 0, 1)", allBooks);
+
+        // 7. Flatten nested array using flat()
+        let categories = ['Math', ['Science', 'Physics'], ['English', 'History']];
+        let flatCategories = categories.flat();
+        show("After flat()", flatCategories);
+
+        // 8. Use slice() to create a small section
+        let displayBooks = allBooks.slice(0, 3);
+        show("After slice(0, 3)", displayBooks);
+
+        // 9. toString() and join()
+        show("Using toString()", allBooks.toString());
+        show("Using join(' | ')", allBooks.join(" | "));
+
+        // 10. Total number of books using length
+        show("Total Number of Books", allBooks.length);
+
+        // 11. Replace/update a book using index
+        allBooks[1] = 'Biology';
+        show("After Updating Index 1", allBooks);
+
+        // 12. Use forEach() to display books with positions
+        output.innerHTML += "<h2>Books with Positions (forEach)</h2>";
+        allBooks.forEach((book, index) => {
+            output.innerHTML += `<p>${index + 1}. ${book}</p>`;
+        });
+    </script>
+
+</body>
+</html>

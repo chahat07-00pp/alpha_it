@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fatch API Example - Using .then()</title>
+</head>
+<body>
+    <h2>Fetch API - Get Data from a file (using .then)</h2>
+    <button onclick="getData()">Get File Data </button>
+    <p id="output">Click the button to load data...</p>
+
+    <script>
+        function getData() {
+            const output = document.getElementById("output");
+            output.innerHTML = "Fatching data...";
+
+            // step 1: fatch the file
+            fetch("file.txt")
+            //step 2 : convert the response to text
+            .then(Response => Response.text())
+
+            //step 3: display the data 
+            .then(text => {
+                output.innerHTML = "Data Received:>br><br>" + text;
+                console.log("File data:", text);
+
+                //console.log(response)
+            })
+            // step 4 : Handle errors if any 
+            .catch (error => {
+                output.innerHTML = "Error" + error
+            })
+        }
+
+
+
+
+    </script>
+</body>
+</html>

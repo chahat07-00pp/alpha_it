@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+    <script>
+        // ways to create objects
+        // object literal (easiest & most common)
+
+        const person_1 = { firstName: "John", lastName: "Doe", age: 30};
+
+        // empty objects  + adding properties later 
+
+        const person_2 = {};
+        person_2.firstName = "John";
+        person_2.lastName = "Doe";
+
+        // accessing object properties
+
+        //two ways
+
+        person.firstName;// dot notation
+        person["lastName"];// bracket notation
+
+        // objects properties
+        //A method is just a function stored inside an abject.
+
+        const person = {
+            firstName : "John",
+            lastName : "Doe",
+            fullName : function(){
+                return this.firstName + " " + this.lastName;
+        }
+    };
+    console.log(person.fullName()); //John Doe
+    console.log(person.fullName); //John
+
+    // Real-life analogy:
+    // if properties are "nouns"(name, age), then methods are "verbs"(walk, talk, eat)
+
+    //constructor functios ( for many objects)
+    
+    //if you want to create many similar objects , use a constructor.
+
+    function Person(first, last, age , eye){
+    this.firstName =first;
+    this.lastName = last;
+    this.age = age;
+    this.eyecolor = eye;
+}
+
+const father = new Person("john","Doe",50,"blue");
+const mother = new Person("sally","Rally", 48, "green");
+console.log(father.firstName,father.age);// John
+console.log(mother.age); //48
+console.log(mother.firstName); //sally
+console.log(mother.lastName); //Rally
+console.log(mother.eyecolor); //green
+console.log(father.age); // 58
+
+// real-life analogy.
+//think of a blueprint for a house
+
+// The blueprint = constructor function
+
+//Each house built = new object.
+
+    </script>
+</body>
+</html>

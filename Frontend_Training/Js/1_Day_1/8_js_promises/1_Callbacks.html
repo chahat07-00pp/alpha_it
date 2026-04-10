@@ -1,0 +1,63 @@
+<!--What is a Callback?
+
+Acallback is just a function that you pass into another function.
+
+The main function then calls it later when its own work is done.
+
+ Think of it like:
+
+ You order pizza (main function).
+
+ You give your phone number (callback function).
+
+ When the pizza is ready, the shop calls you back.
+
+ Why Callbacks?
+
+ Without callbacks: Functions run immediately one after the other.
+
+ With callbacks: You can control when and in what order functions run.
+
+ Callbacks are super useful when something takes time (like waiting for a file, database, or API).
+ 
+ Example 1 : Function Sequence Without Callbacks -->
+
+ <!DOCTYPE html>
+<html>
+<body>
+<h2>Callbacks Example 1</h2>
+<p id="demo"></p>
+
+<script>
+
+    // function sayGoodbye() {
+    //     document.getElementById("demo").innerHTML += "Goodbye<br>";
+    //     console.log("Goodbye");
+
+    // }
+    // function sayHello() {
+    //     document.getElementById("demo").innerHTML += "Hello<br>";
+    //     console.log("Hello");
+    // }
+
+    // sayHello();
+    // sayGoodbye();   // runs after hello
+
+    // sayGoodbye();
+    // sayHello();    // runs after goodbye
+
+   function sayHello(callback) {
+    console.log("Hello");
+    callback();   // run when Hello is finished
+}
+
+function sayGoodbye() {
+    console.log("Goodbye");
+}
+
+sayHello(sayGoodbye);   // Goodbye runs only after Hello completes
+
+</script>
+
+</body>
+</html>

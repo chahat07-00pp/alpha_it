@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form </title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #2a2727;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-container {
+            background: #b0b1b1;
+            padding: 30px;
+            width: 320px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="date"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .radio-group {
+            margin-top: 15px;
+        }
+
+        .radio-group label {
+            font-weight: normal;
+            display: block;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: #ecf0f1;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <form class="form-container">
+        <h2>Form </h2>
+
+        <label>Name</label>
+        <input type="text" placeholder="First Name">
+
+        <label>Last</label>
+        <input type="text" placeholder="Last Name">
+
+        <label>Email</label>
+        <input type="email" placeholder="Email">
+
+        <label>Date of Birth</label>
+        <input type="date">
+
+        <div class="radio-group">
+            <label><input type="radio" name="skill"> Dance</label>
+            <label><input type="radio" name="skill"> singing</label>
+           
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+</body>
+</html>

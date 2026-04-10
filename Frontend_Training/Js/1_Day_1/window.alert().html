@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Bookstore Array Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f7;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #3498db;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        .clear-btn {
+            background: #e74c3c;
+        }
+
+        .clear-btn:hover {
+            background: #c0392b;
+        }
+
+        h2 {
+            color: #34495e;
+            margin-top: 20px;
+        }
+
+        .box {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        p {
+            background: #ecf0f1;
+            padding: 8px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📚 Online Bookstore Array Management</h1>
+
+<div class="buttons">
+    <button onclick="showBooks()">Show Books</button>
+    <button onclick="addPush()">push()</button>
+    <button onclick="addUnshift()">unshift()</button>
+    <button onclick="removePop()">pop()</button>
+    <button onclick="removeShift()">shift()</button>
+    <button onclick="useSplice()">splice()</button>
+    <button onclick="useConcat()">concat()</button>
+    <button onclick="useCopyWithin()">copyWithin()</button>
+    <button onclick="useFlat()">flat()</button>
+    <button onclick="useSlice()">slice()</button>
+    <button onclick="useJoin()">toString & join()</button>
+    <button onclick="showTotal()">Total Books</button>
+    <button onclick="updateBook()">Update Book</button>
+    <button onclick="useForEach()">forEach()</button>
+    <button class="clear-btn" onclick="clearOutput()">Clear Output</button>
+</div>
+
+<div id="output"></div>
+
+<script>
+    const output = document.getElementById("output");
+
+    function show(title, data) {
+        output.innerHTML += `
+            <div class="box">
+                <h2>${title}</h2>
+                <p>${data}</p>
+            </div>
+        `;
+    }
+
+    let books = ['Math', 'Science', 'English'];
+    let allBooks = [];
+
+    function showBooks() {
+        show("Initial Books", books);
+    }
+
+    function addPush() {
+        books.push('Computer');
+        show("After push('Computer')", books);
+    }
+
+    function addUnshift() {
+        books.unshift('History');
+        show("After unshift('History')", books);
+    }
+
+    function removePop() {
+        books.pop();
+        show("After pop()", books);
+    }
+
+    function removeShift() {
+        books.shift();
+        show("After shift()", books);
+    }
+
+    function useSplice() {
+        books.splice(1, 1);
+        show("After splice(1,1)", books);
+    }
+
+    function useConcat() {
+        let newArrivals = ['Physics', 'Chemistry'];
+        allBooks = books.concat(newArrivals);
+        show("After concat()", allBooks);
+    }
+
+    function useCopyWithin() {
+        allBooks.copyWithin(1, 0, 1);
+        show("After copyWithin(1,0,1)", allBooks);
+    }
+
+    function useFlat() {
+        let categories = ['Math', ['Science', 'Physics'], ['English', 'History']];
+        show("After flat()", categories.flat());
+    }
+
+    function useSlice() {
+        show("After slice(0,3)", allBooks.slice(0, 3));
+    }
+
+    function useJoin() {
+        show("Using toString()", allBooks.toString());
+        show("Using join(' | ')", allBooks.join(" | "));
+    }
+
+    function showTotal() {
+        show("Total Number of Books", allBooks.length);
+    }
+
+    function updateBook() {
+        allBooks[1] = 'Biology';
+        show("After Updating Index 1", allBooks);
+    }
+
+    function useForEach() {
+        output.innerHTML += `
+            <div class="box">
+                <h2>Books with Positions (forEach)</h2>
+            </div>
+        `;
+        allBooks.forEach((book, index) => {
+            output.innerHTML += `<p>${index + 1}. ${book}</p>`;
+        });
+    }
+
+    function clearOutput() {
+        output.innerHTML = "";
+    }
+</script>
+
+</body>
+</html>

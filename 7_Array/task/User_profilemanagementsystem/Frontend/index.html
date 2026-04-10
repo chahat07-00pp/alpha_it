@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>User Profile</h2>
+
+  <div class="btn-group">
+    <button onclick="getUser()">View Profile</button>
+    <button onclick="deleteUser()" class="danger">Delete Profile</button>
+  </div>
+
+  <h3>Create / Update</h3>
+
+  <div class="form">
+    <input id="name" placeholder="Name">
+    <input id="age" placeholder="Age">
+    <input id="role" placeholder="Role">
+  </div>
+
+  <div class="btn-group">
+    <button onclick="createUser()">Create</button>
+    <button onclick="updateUser()">Full Update</button>
+    <button onclick="patchUser()">Update Role</button>
+  </div>
+
+  <pre id="output"></pre>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unique Data Tracker & ID Generator</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #e6f0ff, #f8fbff);
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    width: 900px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #1a237e;
+}
+
+.form-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.form-section input {
+    padding: 8px;
+    flex: 1;
+}
+
+button {
+    padding: 8px 15px;
+    border: none;
+    background: #1a237e;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #303f9f;
+}
+
+.button-group {
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #1a237e;
+    color: white;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.delete-btn {
+    background: red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🧠 Unique Data Tracker & ID Generator</h1>
+
+    <div class="form-section">
+        <input type="email" id="email" placeholder="Enter Email">
+        <input type="number" id="score" placeholder="Enter Score">
+        <input type="number" id="level" placeholder="Enter Level">
+        <button onclick="addUser()">Add User</button>
+    </div>
+
+    <div class="button-group">
+        <button onclick="updateUser()">Update User</button>
+        <button onclick="removeUserByEmail()">Remove User</button>
+        <button onclick="resetSystem()">Reset System</button>
+    </div>
+
+    <h2>📋 User Records</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Email</th>
+                <th>Score</th>
+                <th>Level</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="userTable"></tbody>
+    </table>
+</div>
+
+<script>
+let users = JSON.parse(localStorage.getItem("users")) || [];
+let idCounter = users.length ? users.length + 1 : 1;
+
+function generateID() {
+    return "U" + String(idCounter++).padStart(3, '0');
+}
+
+function saveToLocal() {
+    localStorage.setItem("users", JSON.stringify(users));
+}
+
+function addUser() {
+    const email = document.getElementById("email").value.trim();
+    const score = document.getElementById("score").value.trim();
+    const level = document.getElementById("level").value.trim();
+
+    if (!email || !score || !level) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    if (users.some(user => user.email === email)) {
+        alert("Email already exists!");
+        return;
+    }
+
+    const newUser = {
+        id: generateID(),
+        email,
+        score,
+        level
+    };
+
+    users.push(newUser);
+    saveToLocal();
+    displayUsers();
+    clearInputs();
+}
+
+function updateUser() {
+    const email = document.getElementById("email").value.trim();
+    const score = document.getElementById("score").value.trim();
+    const level = document.getElementById("level").value.trim();
+
+    const user = users.find(u => u.email === email);
+
+    if (!user) {
+        alert("User not found!");
+        return;
+    }
+
+    user.score = score;
+    user.level = level;
+
+    saveToLocal();
+    displayUsers();
+    clearInputs();
+}
+
+function removeUserByEmail() {
+    const email = document.getElementById("email").value.trim();
+
+    users = users.filter(u => u.email !== email);
+
+    saveToLocal();
+    displayUsers();
+    clearInputs();
+}
+
+function deleteUser(id) {
+    users = users.filter(user => user.id !== id);
+    saveToLocal();
+    displayUsers();
+}
+
+function resetSystem() {
+    if (confirm("Are you sure you want to reset?")) {
+        users = [];
+        idCounter = 1;
+        localStorage.removeItem("users");
+        displayUsers();
+    }
+}
+
+function displayUsers() {
+    const table = document.getElementById("userTable");
+    table.innerHTML = "";
+
+    users.forEach(user => {
+        const row = `
+            <tr>
+                <td>${user.id}</td>
+                <td>${user.email}</td>
+                <td>${user.score}</td>
+                <td>${user.level}</td>
+                <td>
+                    <button class="delete-btn" onclick="deleteUser('${user.id}')">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        `;
+        table.innerHTML += row;
+    });
+}
+
+function clearInputs() {
+    document.getElementById("email").value = "";
+    document.getElementById("score").value = "";
+    document.getElementById("level").value = "";
+}
+
+displayUsers();
+</script>
+
+</body>
+</html>
